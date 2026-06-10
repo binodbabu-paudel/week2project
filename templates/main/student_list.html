@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1>{{ page_title|upper }}</h1>   <!-- filter: upper -->
+
+<p>Total students: {{ students|length }}</p>   <!-- filter: length -->
+
+{% if students %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Name</th>
+            <th>Email (lowercase)</th>
+            <th>Grade</th>
+            <th>Enrolled (date filter)</th>
+            <th>Details</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name|title }}</td>          <!-- title filter -->
+            <td>{{ student.email|lower }}</td>         <!-- lower filter -->
+            <td>{{ student.grade }}</td>
+            <td>{{ student.enrolled_date|date:"F j, Y" }}</td>  <!-- date filter -->
+            <td>
+                <a href="{% url 'student_detail' student.id %}">View</a>
+            </td>
+        </tr>
+        {% empty %}
+            <tr><td colspan="5">No students found.</td></tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No students available.</p>
+{% endif %}
+
+<!-- Demo of more filters -->
+<h3>Extra filter examples:</h3>
+<p>Today (truncated): "{{ today|truncatechars:5 }}"</p>
+<p>Original text: "Hello WORLD" -> lower: {{ "Hello WORLD"|lower }}, upper: {{ "Hello WORLD"|upper }}</p>
+<p>Long sentence truncated: "{{ 'This is a very long sentence that should be cut short'|truncatechars:20 }}"</p>
+
+{% endblock %}

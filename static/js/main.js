@@ -1,0 +1,1 @@
+console.log("JavaScript loaded for dynamic content!");
